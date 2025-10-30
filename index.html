@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>To-Do List — Simples e Responsiva</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app" id="app">
+    <header class="app-header">
+      <h1>Minhas Tarefas</h1>
+      <p class="subtitle">Rápido — leve — salva no LocalStorage</p>
+    </header>
+
+    <section class="todo-panel" aria-labelledby="new-task-label">
+      <form id="task-form" class="task-form" aria-label="Adicionar tarefa">
+        <label id="new-task-label" for="task-input" class="visually-hidden">Nova tarefa</label>
+        <input id="task-input" autocomplete="off" placeholder="Adicione uma tarefa e pressione Enter" />
+        <button type="submit" class="btn add-btn" aria-label="Adicionar tarefa">+</button>
+      </form>
+
+      <div class="controls">
+        <div class="filters" role="tablist" aria-label="Filtrar tarefas">
+          <button class="filter active" data-filter="all" role="tab" aria-selected="true">Todas</button>
+          <button class="filter" data-filter="active" role="tab" aria-selected="false">Ativas</button>
+          <button class="filter" data-filter="completed" role="tab" aria-selected="false">Concluídas</button>
+        </div>
+        <div class="actions">
+          <button id="clear-completed" class="btn small">Limpar concluídas</button>
+          <button id="clear-all" class="btn small danger">Limpar tudo</button>
+        </div>
+      </div>
+
+      <ul id="task-list" class="task-list" aria-live="polite"></ul>
+
+      <footer class="status-bar" aria-hidden="false">
+        <span id="remaining-count">0</span> tarefa(s) restante(s)
+      </footer>
+    </section>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
